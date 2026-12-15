@@ -1,0 +1,180 @@
+.section {
+  background-color: color-mix(in srgb, var(--color-warm-cream) 92%, var(--color-leaf-green));
+  border-top: 1px solid color-mix(in srgb, var(--color-forest-green) 12%, transparent);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding: var(--spacing-section-block) var(--spacing-page-gutter);
+}
+
+.title {
+  margin-bottom: clamp(1.35rem, 3.5vw, 2.75rem);
+  color: var(--color-forest-green);
+  font-size: clamp(2rem, 4vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.052em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(0.9rem, 2.1vw, 1.5rem);
+}
+
+.grid > li {
+  min-width: 0;
+}
+
+.tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: min(19rem, 95vw);
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
+  color: var(--color-forest-green);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.copy h3 {
+  font-size: clamp(1.25rem, 2.6vw, 1.95rem);
+  line-height: 1.09;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 29ch;
+  margin-top: 0.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.rice {
+  background: color-mix(in srgb, var(--color-fresh-lime) 31%, var(--color-warm-cream));
+}
+
+.riceArt,
+.tipsArt {
+  position: absolute;
+  height: auto;
+  transform-origin: center bottom;
+}
+
+.riceArt {
+  inset: auto 0 0;
+  width: 100%;
+}
+
+.garden {
+  align-items: end;
+  background: var(--color-forest-green);
+  color: var(--color-warm-cream);
+}
+
+.garden::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--color-forest-green),
+    color-mix(in srgb, var(--color-forest-green) 92%, transparent) 25%,
+    color-mix(in srgb, var(--color-forest-green) 78%, transparent) 44%,
+    color-mix(in srgb, var(--color-forest-green) 15%, transparent) 71%,
+    transparent 100%
+  );
+}
+
+.gardenImage {
+  object-fit: cover;
+  object-position: 49% 54%;
+}
+
+.tips {
+  background: color-mix(in srgb, var(--color-harvest-orange) 31%, var(--color-warm-cream));
+}
+
+.tipsArt {
+  right: 0;
+  bottom: 0;
+  width: min(92%, 25rem);
+}
+
+.harvest {
+  align-items: center;
+  background: var(--color-fresh-lime);
+}
+
+.harvest .copy {
+  width: 49%;
+  padding-right: 0.45rem;
+}
+
+.harvest .copy h3 {
+  text-wrap: initial;
+}
+
+.harvestPhoto {
+  position: absolute;
+  inset: 0 0 0 51%;
+  overflow: hidden;
+  border-radius: 53% 0 0 53% / 60% 0 0 60%;
+}
+
+.harvestPhoto img {
+  object-fit: cover;
+  object-position: 50% 61%;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .wide,
+  .narrow {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 64rem) {
+  .wide {
+    grid-column: span 7;
+  }
+
+  .narrow {
+    grid-column: span 5;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition: transform 240ms ease, box-shadow 240ms ease;
+  }
+
+  .art {
+    transition: transform 420ms ease;
+  }
+
+  .tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px color-mix(in srgb, var(--color-forest-green) 16%, transparent);
+  }
+
+  .tile:hover .art {
+    transform: scale(1.045);
+  }
+}

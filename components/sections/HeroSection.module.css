@@ -1,0 +1,249 @@
+.hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3rem);
+  width: 100%;
+  max-width: var(--container-site);
+  padding: clamp(2.75rem, 6vw, 5.75rem) var(--spacing-page-gutter);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.75rem;
+  color: var(--color-forest-green);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.eyebrow svg {
+  flex: none;
+}
+
+.title {
+  margin-top: 0.9rem;
+  font-size: var(--text-display);
+  font-weight: 800;
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  color: var(--color-forest-green);
+}
+
+.title span {
+  display: block;
+  text-wrap: balance;
+}
+
+.title span:last-child {
+  color: color-mix(in srgb, var(--color-forest-green) 65%, var(--color-leaf-green));
+}
+
+.description {
+  margin-top: 1.4rem;
+  max-width: 39ch;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.8rem;
+  row-gap: 0.6rem;
+  margin-top: 1.9rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.125rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.primary {
+  color: var(--color-warm-cream);
+  background: var(--color-forest-green);
+  outline-color: var(--color-forest-green);
+}
+
+.secondary {
+  color: var(--color-forest-green);
+  border: 1px solid color-mix(in srgb, var(--color-forest-green) 28%, transparent);
+}
+
+@media (hover: hover) {
+  .primary:hover,
+  .secondary:hover {
+    color: var(--color-forest-green);
+    background: var(--color-fresh-lime);
+    transform: scale(1.02);
+  }
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: #e8f2cf;
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--color-forest-green) 12%, transparent);
+}
+
+.landscape {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.characterEntrance {
+  position: absolute;
+  inset: 12% 23% 7% 23%;
+}
+
+.characterFloat {
+  width: 100%;
+  height: 100%;
+}
+
+.character {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.labels li {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5em 0.75em;
+  border: 1px solid color-mix(in srgb, var(--color-forest-green) 12%, transparent);
+  border-radius: 999px;
+  color: var(--color-forest-green);
+  background: var(--color-warm-cream);
+  box-shadow: 0 7px 16px color-mix(in srgb, var(--color-forest-green) 19%, transparent);
+  white-space: nowrap;
+  font-size: clamp(0.625rem, 1.15vw, 0.8125rem);
+  font-weight: 800;
+}
+
+.labels svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.storyLabel {
+  top: 30%;
+  left: 4%;
+  --label-angle: -7deg;
+}
+
+.gardenLabel {
+  top: 48%;
+  right: 4%;
+  --label-angle: 7deg;
+}
+
+.farmLabel {
+  bottom: 8%;
+  left: 6%;
+  --label-angle: -4deg;
+}
+
+.labels li {
+  transform: rotate(var(--label-angle));
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  }
+
+  .title {
+    font-size: clamp(2.15rem, 4.2vw, 4.1rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* CSS owns the first paint. GSAP only moves the scene and its separate inner layers. */
+  .eyebrow,
+  .title span,
+  .description,
+  .actions {
+    animation: hero-enter 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .title span:first-child {
+    animation-delay: 0.14s;
+  }
+
+  .title span:last-child {
+    animation-delay: 0.28s;
+  }
+
+  .description {
+    animation-delay: 0.42s;
+  }
+
+  .actions {
+    animation-delay: 0.56s;
+  }
+
+  .characterEntrance {
+    animation: character-enter 1.05s cubic-bezier(0.22, 0.61, 0.36, 1) 0.14s both;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0.82;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes character-enter {
+  from {
+    opacity: 0.84;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
+
+  .primary:hover,
+  .secondary:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,114 @@
+.ticker {
+  --ticker-control-width: 3.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ticker-control-width);
+  align-items: center;
+  min-block-size: 4.25rem;
+  color: var(--color-warm-cream);
+  background: var(--color-forest-green);
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: travel 48s linear infinite;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  min-width: calc(100vw - var(--ticker-control-width));
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-inline: clamp(1rem, 2.75vw, 2.5rem);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.topic svg {
+  flex: none;
+  color: var(--color-fresh-lime);
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fresh-lime) 45%, transparent);
+  border-radius: 50%;
+  color: var(--color-fresh-lime);
+  cursor: pointer;
+}
+
+.control:hover {
+  background-color: color-mix(in srgb, var(--color-fresh-lime) 15%, transparent);
+}
+
+.toggle:focus-visible ~ .control {
+  outline: 2px solid var(--color-fresh-lime);
+  outline-offset: 3px;
+}
+
+.playIcon,
+.toggle:checked ~ .control .pauseIcon {
+  display: none;
+}
+
+.toggle:checked ~ .control .playIcon {
+  display: block;
+}
+
+.toggle:checked ~ .viewport .track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    display: block;
+    padding-block: 1rem;
+  }
+
+  .track {
+    width: auto;
+    animation: none;
+  }
+
+  .group {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 1.25rem;
+    min-width: 0;
+    padding-inline: var(--spacing-page-gutter);
+  }
+
+  .topic {
+    padding-inline: 0;
+  }
+
+  .control,
+  .toggle,
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@keyframes travel {
+  to {
+    transform: translateX(-50%);
+  }
+}

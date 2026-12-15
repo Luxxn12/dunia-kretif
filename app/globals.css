@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme static {
+  --color-forest-green: #174d35;
+  --color-leaf-green: #4f8a45;
+  --color-fresh-lime: #c9e66b;
+  --color-warm-cream: #f7f4e8;
+  --color-harvest-orange: #f29a38;
+  --color-tomato-red: #e75a43;
+  --color-soil-brown: #76513a;
+  --color-ink: #202820;
+
+  --container-site: 76rem;
+  --spacing-page-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --spacing-section-block: clamp(3rem, 9vw, 8rem);
+  --radius-panel: clamp(1.5rem, 4vw, 3rem);
+  --text-display: clamp(2.25rem, 5.4vw, 4.75rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.055em;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-block-start: 5.25rem;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      /* ScrollTrigger can restore a normal inline smooth-scroll style after refresh. */
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply min-h-svh bg-warm-cream font-sans leading-relaxed text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-fresh-lime);
+    color: var(--color-ink);
+  }
 }

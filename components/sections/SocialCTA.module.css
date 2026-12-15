@@ -1,0 +1,119 @@
+.section {
+  overflow: clip;
+  color: var(--color-warm-cream);
+  background: var(--color-forest-green);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6.25rem) var(--spacing-page-gutter);
+}
+
+.layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+.title {
+  font-size: clamp(2.25rem, 4vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.title span {
+  color: var(--color-fresh-lime);
+}
+
+.description {
+  max-width: 37ch;
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.action,
+.unavailable {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding-inline: 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.action {
+  color: var(--color-forest-green);
+  background: var(--color-fresh-lime);
+  outline-color: var(--color-fresh-lime);
+}
+
+.action:hover {
+  color: var(--color-forest-green);
+  background: var(--color-warm-cream);
+}
+
+.unavailable {
+  color: var(--color-warm-cream);
+  background: color-mix(in srgb, var(--color-warm-cream) 7%, transparent);
+  border-color: color-mix(in srgb, var(--color-warm-cream) 40%, transparent);
+}
+
+.notice {
+  margin-top: 0.6rem;
+  color: color-mix(in srgb, var(--color-warm-cream) 82%, transparent);
+  font-size: 0.8125rem;
+}
+
+.art {
+  justify-self: center;
+  width: min(100%, 30rem);
+}
+
+.landscape {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  }
+
+  .art {
+    justify-self: end;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .action {
+    transition: background-color 200ms ease, transform 200ms ease;
+  }
+
+  .action:hover {
+    transform: scale(1.02);
+  }
+}
+
+@media (min-width: 64rem) {
+  .title span {
+    display: block;
+  }
+}

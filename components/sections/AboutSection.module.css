@@ -1,0 +1,123 @@
+.about {
+  display: grid;
+  grid-template-areas: "intro" "art" "values";
+  gap: 1.75rem;
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding: var(--spacing-section-block) var(--spacing-page-gutter);
+  color: var(--color-ink);
+}
+
+.intro {
+  grid-area: intro;
+}
+
+.title {
+  max-width: 16ch;
+  font-size: clamp(2rem, 4vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.052em;
+  font-weight: 800;
+  text-wrap: balance;
+  color: var(--color-forest-green);
+}
+
+.title span {
+  color: color-mix(in srgb, var(--color-forest-green) 62%, var(--color-leaf-green));
+}
+
+.description {
+  max-width: 53ch;
+  margin-top: 1rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.art {
+  position: relative;
+  grid-area: art;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 27.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-forest-green);
+}
+
+.art > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mascot {
+  position: absolute;
+  right: 1%;
+  bottom: 5%;
+  width: 29%;
+}
+
+.mascot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.values {
+  grid-area: values;
+  border-block-start: 1px solid color-mix(in srgb, var(--color-forest-green) 18%, transparent);
+}
+
+.value {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.85rem, 2vw, 1.3rem);
+  padding-block: clamp(0.9rem, 1.45vw, 1.25rem);
+  border-block-end: 1px solid color-mix(in srgb, var(--color-forest-green) 18%, transparent);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 46% 54% 52% 48%;
+}
+
+.value h3 {
+  color: var(--color-forest-green);
+  font-size: clamp(1rem, 1.75vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.value p {
+  max-width: 44ch;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 48rem) {
+  .about {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "art intro" "art values";
+    align-content: center;
+    align-items: start;
+    column-gap: clamp(2rem, 6vw, 5.5rem);
+    row-gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .intro {
+    align-self: end;
+  }
+
+  .art {
+    justify-self: start;
+  }
+}
